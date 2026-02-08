@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
 import Button from "../Button/Button";
 import s from "./TaskForm.module.css";
-import { addTask } from "../../redux/tasksSlice";
+import { addTask } from "../../redux/tasks/operations";
 
 const TaskForm = () => {
   const dispatch = useDispatch();
@@ -9,14 +9,9 @@ const TaskForm = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
     const form = event.target;
-
-    dispatch(
-      addTask({
-        id: crypto.randomUUID(),
-        completed: false,
-        text: form.elements.text.value,
-      })
-    );
+    const text = form.elements.text.value.trim();
+    if (!text) return;
+    dispatch(addTask(text));
     form.reset();
   };
 

@@ -1,28 +1,15 @@
 import { useSelector } from "react-redux";
 import s from "./TaskCounter.module.css";
+import { selectTaskCount } from "../../redux/tasks/tasksSlice";
 
-const TaskCounter = () => {
+export const TaskCounter = () => {
   // 2. Получаем массив задач из состояния Redux
-  const tasks = useSelector((state) => state.tasks.items);
-
-  //3. На базе состояния Redux получаем производные данные
-  const count = tasks.reduce(
-    (acc, task) => {
-      if (task.completed) {
-        acc.completed += 1;
-      } else {
-        acc.active += 1;
-      }
-      return acc;
-    },
-    { active: 0, completed: 0 }
-  );
+  const { active, completed } = useSelector(selectTaskCount);
 
   return (
     <div>
-      <p className={s.text}>Active:{count.active}</p>
-      <p className={s.text}>Completed: {count.completed}</p>
+      <p className={s.text}>Active:{active}</p>
+      <p className={s.text}>Completed: {completed}</p>
     </div>
   );
 };
-export default TaskCounter;

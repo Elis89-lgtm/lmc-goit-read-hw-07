@@ -1,31 +1,17 @@
 import { useSelector } from "react-redux";
-import Task from "../Task/Task";
+import Task from "../Task/Task.jsx";
 import s from "./TaskList.module.css";
 
-const getVisibleTasks = (tasks, statusFilter) => {
-  switch (statusFilter) {
-    case "active":
-      return tasks.filter((task) => !task.completed);
-    case "completed":
-      return tasks.filter((task) => task.completed);
-    default:
-      return tasks;
-  }
-};
+// import { selectAllTasks } from "../../redux/tasks/selectors.js";
+import { selectVisibleTasks } from "../../redux/tasks/tasksSlice.js";
 
 const TaskList = () => {
-  // 2. Получаем массив задач из состояния Redux
-  const tasks = useSelector((state) => state.tasks.items);
-
-  // 3. Получаем значение фильтра из состояния Redux
-  const statusFilter = useSelector((state) => state.filters.status);
-
-  // 4. Вычисляем массив задач, которые необходимо отображать в интерфейсе
-  const visibleTasks = getVisibleTasks(tasks, statusFilter);
-
+  // Теперь в компоненте TaskListмы можем просто использовать селектор selectAllTasksдля получения уже отфильтрованного списка задач.
+  // const tasks = useSelector(selectAllTasks);
+  const tasks = useSelector(selectVisibleTasks);
   return (
     <ul className={s.list}>
-      {visibleTasks.map((task) => (
+      {tasks.map((task) => (
         <li className={s.listItem} key={task.id}>
           <Task task={task} />
         </li>
@@ -33,4 +19,5 @@ const TaskList = () => {
     </ul>
   );
 };
+
 export default TaskList;

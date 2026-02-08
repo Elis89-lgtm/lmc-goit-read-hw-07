@@ -1,18 +1,18 @@
+import { useSelector } from "react-redux";
 import StatusFilter from "../StatusFilter/StatusFilter";
-import TaskCounter from "../TaskCounter/TaskCounter";
+import { TaskCounter } from "../TaskCounter/TaskCounter";
 import s from "./AppBar.module.css";
+import { selectIsLoggedIn } from "../../redux/auth/selectors";
+import AuthNav from "../AuthNav/AuthNav";
+import { Navigation } from "../Navigation/Navigation";
+import { UserMenu } from "../UserMenu 1/UserMenu ";
 
 const AppBar = () => {
+  const isLoggedIn = useSelector(selectIsLoggedIn);
   return (
-    <header className={s.wrapper}>
-      <section className={s.section}>
-        <h2 className={s.title}>Tasks</h2>
-        <TaskCounter />
-      </section>
-      <section className={s.section}>
-        <h2 className={s.title}>Filter by status</h2>
-        <StatusFilter />
-      </section>
+    <header className={s.header}>
+      <Navigation />
+      {isLoggedIn ? <UserMenu /> : <AuthNav />}
     </header>
   );
 };

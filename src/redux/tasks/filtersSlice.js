@@ -1,11 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 // export const setStatusFilter = createAction("filters/setStatusFilter");
-const slice = createSlice({
+const filtersInitialState = {
+  status: "all",
+};
+const filtersSlice = createSlice({
   name: "filters",
-  initialState: {
-    status: "all",
-  },
+  initialState: filtersInitialState,
 
   reducers: {
     setStatusFilter(state, action) {
@@ -14,10 +15,11 @@ const slice = createSlice({
     },
   },
 });
-// Экспортируем фабрики экшенов
-export const { setStatusFilter } = slice.actions;
 // Экспортируем редюсер слайса
-export default slice.reducer;
+export default filtersSlice.reducer;
+// Экспортируем фабрики экшенов
+export const { setStatusFilter } = filtersSlice.actions;
+export const selectStatusFilter = (state) => state.filters.status;
 
 // export default function filtersReducer(state = initialState, action) {
 //   switch (action.type) {
